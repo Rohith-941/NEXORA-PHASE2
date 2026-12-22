@@ -1,6 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, DateTime, Boolean
 from sqlalchemy.sql import func
-
 from app.core.database import Base
 
 
@@ -25,3 +24,9 @@ class User(Base):
     designation = Column(String(100), nullable=True)
 
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    # Email verification fields
+    is_email_verified = Column(Boolean, nullable=False, default=False)
+    email_otp_hash = Column(String(255), nullable=True)
+    email_otp_expires_at = Column(DateTime(timezone=True), nullable=True)
+    email_otp_last_sent_at = Column(DateTime(timezone=True), nullable=True)

@@ -901,3 +901,78 @@
   }
 }
 
+
+/* Employee management form */
+.employee-form {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px 14px;
+  margin-top: 20px;
+}
+
+.employee-form label {
+  display: block;
+  color: #aeb9ce;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.employee-form input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  background: #0b1425;
+  border: 1px solid #2b3954;
+  border-radius: 7px;
+  color: #e9edf7;
+  font: 11px 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.employee-form input::placeholder {
+  color: #71809b;
+  opacity: 1;
+}
+
+.employee-form input:focus {
+  border-color: #8b7cf5;
+  background: #101b30;
+}
+
+.employee-form .primary-button,
+.employee-form .form-error,
+.employee-form .form-success {
+  grid-column: 1 / -1;
+}
+
+.employee-form .primary-button {
+  justify-self: start;
+  margin-top: 3px;
+}
+
+.employee-form .form-error {
+  color: #f19aaa;
+  font-size: 11px;
+  margin: 0;
+}
+
+.employee-form .form-success {
+  color: #69d7ad;
+  font-size: 11px;
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .employee-form {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .employee-form input {
+    margin-bottom: 8px;
+  }
+}
+

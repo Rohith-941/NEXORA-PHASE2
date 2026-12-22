@@ -1,5 +1,4 @@
 const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
-
 async function request(path, options = {}) {
   const token = sessionStorage.getItem('nexora_token')
 
@@ -39,7 +38,12 @@ export function registerUser(payload) {
     body: JSON.stringify(payload),
   })
 }
-
+export function verifyEmail(payload) {
+  return request('/api/auth/verify-email', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
 export function loginUser(payload) {
   return request('/api/auth/login', {
     method: 'POST',

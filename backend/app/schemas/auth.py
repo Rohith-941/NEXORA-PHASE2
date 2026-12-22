@@ -3,8 +3,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class RegisterRequest(BaseModel):
     name: str = Field(min_length=2, max_length=100)
-    email: str = Field(min_length=5, max_length=255)
+    email: str
     password: str = Field(min_length=8, max_length=128)
+
+
+class EmployeeCreateRequest(RegisterRequest):
     employee_id: str = Field(min_length=2, max_length=50)
     phone: str = Field(min_length=7, max_length=30)
     department: str = Field(min_length=2, max_length=100)
@@ -32,3 +35,12 @@ class UserResponse(BaseModel):
     phone: str | None = None
     department: str | None = None
     designation: str | None = None
+
+
+class VerifyEmailRequest(BaseModel):
+    email: str
+    otp: str = Field(min_length=6, max_length=6)
+
+
+class ResendVerificationRequest(BaseModel):
+    email: str
