@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API_BASE = import.meta.env.VITE_API_URL || 'https://nexora-phase2.onrender.com'
 async function request(path, options = {}) {
   const token = sessionStorage.getItem('nexora_token')
 
