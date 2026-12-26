@@ -21,7 +21,7 @@ from app.services.orchestrator import (
     choose_specialist,
     run_agent,
 )
-from app.api.auth_routes import get_current_user
+from app.api.auth_routes import get_current_user, require_admin
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,10 @@ def health():
 
 
 @router.get("/agents", response_model=list[AgentOut])
-def agents(db: Session = Depends(get_db)):
+def agents(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
     return list_agents(db)
 
 
@@ -49,6 +52,7 @@ def agents(db: Session = Depends(get_db)):
 )
 def add_agent(
     payload: AgentCreate,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     existing = next(
@@ -76,6 +80,7 @@ def add_agent(
 def set_agent_status(
     agent_id: int,
     payload: AgentStatusUpdate,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     agent = update_agent_status(db, agent_id, payload.status)
@@ -95,6 +100,7 @@ def set_agent_status(
 )
 def remove_agent(
     agent_id: int,
+    admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     if not delete_agent(db, agent_id):

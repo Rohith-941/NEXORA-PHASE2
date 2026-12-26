@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 import jwt
+import uuid
 
 from pwdlib import PasswordHash
 from app.core.config import settings
@@ -27,6 +28,8 @@ def create_access_token(user_id: int) -> str:
 
     payload = {
         "sub": str(user_id),
+        "jti": str(uuid.uuid4()),
+        "iat": datetime.now(timezone.utc),
         "exp": expires
     }
 

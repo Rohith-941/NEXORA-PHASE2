@@ -30,3 +30,4 @@ class User(Base):
     email_otp_hash = Column(String(255), nullable=True)
     email_otp_expires_at = Column(DateTime(timezone=True), nullable=True)
     email_otp_last_sent_at = Column(DateTime(timezone=True), nullable=True)
+    email_otp_attempts = Column(Integer, nullable=False, default=0, server_default='0')
