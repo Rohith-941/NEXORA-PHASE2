@@ -10,13 +10,13 @@ from app.models.revoked_token import RevokedToken
 from app.api.routes import router
 from app.api.auth_routes import router as auth_router
 from app.services.agent_service import seed_agents
-
+from bootstrap_admin import bootstrap_admin
 
 Base.metadata.create_all(bind=engine)
 
 with SessionLocal() as db:
     seed_agents(db)
-
+    bootstrap_admin(db)
 
 app = FastAPI(
     title="NEXORA API",
