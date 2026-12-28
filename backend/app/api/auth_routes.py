@@ -1,4 +1,4 @@
-
+import logging
 from datetime import datetime, timedelta, timezone
 import secrets
 
@@ -27,6 +27,7 @@ from app.services.auth_service import (
 )
 from app.services.email_service import send_verification_email
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 security = HTTPBearer(auto_error=False)
 
@@ -64,21 +65,22 @@ def register(payload: RegisterRequest, request: Request, db: Session = Depends(g
         db.add(user)
         db.commit()
         send_verification_email(email, otp)
-    except Exception:
+
+    except Exception as exc:
+        logger.exception(
+            "Registration failed: %s",
+            type(exc).__name__,
+        )
         db.rollback()
+
         if user.id is not None:
             db.delete(user)
             db.commit()
+
         raise HTTPException(
             status_code=503,
             detail="Registration email could not be sent. Check Gmail SMTP settings.",
         )
-
-    return {
-        "message": "Verification code sent to your email.",
-        "email": email,
-    }
-
 
 @router.post("/resend-verification")
 @limiter.limit("3/hour")
@@ -113,7 +115,12 @@ def resend_verification(
 
     try:
         send_verification_email(email, otp)
-    except Exception:
+
+    except Exception as exc:
+        logger.exception(
+            "Resend verification failed: %s",
+            type(exc).__name__,
+        )
         raise HTTPException(
             status_code=503,
             detail="Verification email could not be sent. Please try again later.",
@@ -124,7 +131,6 @@ def resend_verification(
     user.email_otp_last_sent_at = now
     user.email_otp_attempts = 0
     db.commit()
-
     return {
         "message": "A new verification code has been sent to your email.",
         "email": email,
