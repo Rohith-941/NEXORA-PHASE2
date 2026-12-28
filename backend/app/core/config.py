@@ -15,10 +15,9 @@ class Settings(BaseSettings):
 
     llm_model: str = "openai/gpt-oss-120b"
 
-    smtp_host: str = "smtp.gmail.com"
-    smtp_port: int = 587
-    smtp_username: str
-    smtp_password: str
+    brevo_api_key: str | None = None
+    brevo_sender_email: str | None = None
+    brevo_sender_name: str = "NEXORA"
 
     model_config = SettingsConfigDict(
         env_file=".env",
