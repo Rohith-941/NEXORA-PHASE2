@@ -4,6 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./nexora.db"
+    redis_url: str | None = None
 
     frontend_origin: str = "http://localhost:5173"
 
